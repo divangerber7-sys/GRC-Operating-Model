@@ -1,0 +1,892 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:system-ui,sans-serif;color:#1a1a1a;background:var(--color-background-tertiary,#f5f5f3);}
+
+.shell{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary,#e5e5e5);border-radius:12px;overflow:hidden;}
+
+/* TOP BAR */
+.top-bar{background:#1A2C4E;padding:0 1.25rem;display:flex;align-items:center;justify-content:space-between;height:54px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.logo{width:32px;height:32px;border:1.5px solid #C4933F;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#C4933F;}
+.brand-text{font-size:13px;font-weight:600;color:#fff;letter-spacing:.04em;}
+.brand-sub{font-size:10px;color:#C4933F;letter-spacing:.07em;text-transform:uppercase;}
+.top-right{text-align:right;font-size:11px;color:rgba(255,255,255,.7);}
+.top-right strong{color:#C4933F;}
+
+/* SECTION NAV */
+.section-nav{display:flex;border-bottom:2px solid #C4933F;background:#f8f8f6;overflow-x:auto;}
+.snav{padding:11px 16px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#888;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;margin-bottom:-2px;}
+.snav:hover{color:#444;}
+.snav.active{color:#1A2C4E;border-bottom-color:#C4933F;background:#fff;}
+
+/* SUB NAV (lifecycle tabs) */
+.sub-nav{display:flex;border-bottom:0.5px solid #e5e5e5;background:#fff;overflow-x:auto;padding:0 1.25rem;}
+.subnav{padding:9px 12px;font-size:11px;font-weight:500;color:#aaa;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;}
+.subnav:hover{color:#666;}
+.subnav.active{color:#C4933F;border-bottom-color:#C4933F;}
+
+/* PAGES */
+.page{display:none;padding:1.25rem;}.page.active{display:block;}
+.lifecycle-panel{display:none;}.lifecycle-panel.active{display:block;}
+
+/* COMMON */
+.ph{margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:0.5px solid #e5e5e5;display:flex;justify-content:space-between;align-items:flex-start;}
+.pt{font-size:19px;font-weight:600;line-height:1.2;color:#1A2C4E;}
+.ps{font-size:12px;color:#888;margin-top:3px;}
+.bdg{padding:3px 9px;border-radius:20px;font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;display:inline-block;}
+.bs{background:#e6f5ee;color:#1a6e3c;}
+.bw{background:#fef4e6;color:#854F0B;}
+.bd{background:#fce8e8;color:#a32d2d;}
+.bi{background:#e6f0fc;color:#0c447c;}
+.bg2{background:#FAF3E0;color:#854F0B;}
+.bn{background:#f5f5f3;color:#666;border:0.5px solid #e5e5e5;}
+
+.card{background:#fff;border:0.5px solid #e5e5e5;border-radius:10px;padding:1.25rem;margin-bottom:1.25rem;}
+.card-title{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#888;margin-bottom:.875rem;display:flex;align-items:center;justify-content:space-between;}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;margin-bottom:1.25rem;}
+.three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:1rem;margin-bottom:1.25rem;}
+
+.sec{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#C4933F;margin-bottom:8px;margin-top:16px;padding-bottom:3px;border-bottom:1px solid #FAF3E0;}
+.sec:first-child{margin-top:0;}
+
+.fld{display:flex;gap:12px;padding:7px 0;border-bottom:0.5px solid #f0f0ee;}
+.fld:last-child{border-bottom:none;}
+.fl{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#888;width:140px;flex-shrink:0;padding-top:2px;}
+.fv{font-size:12px;flex:1;line-height:1.5;color:#333;}
+
+.blk{border-left:3px solid #C4933F;padding:8px 12px;margin-bottom:8px;background:#FAF3E0;border-radius:0 8px 8px 0;}
+.bt{font-size:12px;font-weight:600;margin-bottom:2px;color:#854F0B;}
+.bb{font-size:11px;color:#6b3500;line-height:1.5;}
+
+.principle-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:1.25rem;}
+.principle{background:#f8f8f6;border-radius:8px;padding:12px;border-top:3px solid;}
+
+/* 3LoD boxes */
+.lod-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:10px;}
+.lod-box{border-radius:10px;border:1.5px solid;padding:14px 12px;}
+.lod-1{background:#e6f7f2;border-color:#1d9e75;}
+.lod-2{background:#fef4e6;border-color:#C4933F;}
+.lod-3{background:#e6f0fc;border-color:#185fa5;}
+.lod-num{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px;}
+.lod-1 .lod-num{color:#0f6e4a;}
+.lod-2 .lod-num{color:#854F0B;}
+.lod-3 .lod-num{color:#0c447c;}
+.lod-title{font-size:13px;font-weight:700;margin-bottom:2px;}
+.lod-1 .lod-title{color:#0f6e4a;}
+.lod-2 .lod-title{color:#854F0B;}
+.lod-3 .lod-title{color:#0c447c;}
+.lod-sub{font-size:11px;margin-bottom:8px;}
+.lod-1 .lod-sub{color:#1d9e75;}
+.lod-2 .lod-sub{color:#C4933F;}
+.lod-3 .lod-sub{color:#185fa5;}
+.lod-items{list-style:none;display:flex;flex-direction:column;gap:3px;}
+.lod-items li{font-size:11px;color:#444;display:flex;align-items:flex-start;gap:5px;line-height:1.4;}
+.lod-items li::before{content:'·';font-weight:700;flex-shrink:0;}
+.lod-1 .lod-items li::before{color:#1d9e75;}
+.lod-2 .lod-items li::before{color:#C4933F;}
+.lod-3 .lod-items li::before{color:#185fa5;}
+.lod-person{font-size:11px;font-weight:700;padding:5px 8px;border-radius:6px;display:inline-block;margin-top:8px;}
+.lod-1 .lod-person{background:#c5ede1;color:#0c4a2e;}
+.lod-2 .lod-person{background:#fde8c8;color:#6b3500;}
+.lod-3 .lod-person{background:#c8d8f5;color:#0a2d6e;}
+.interact-label{font-size:9px;color:#bbb;letter-spacing:.05em;text-transform:uppercase;text-align:center;padding:4px 0;}
+
+/* Governance */
+.gov-row{display:flex;gap:8px;justify-content:center;margin-bottom:8px;}
+.gov-box{border-radius:8px;padding:10px 14px;text-align:center;min-width:130px;}
+.gb-board{background:#F3F0FA;border:1.5px solid #9b8dd4;}
+.gb-board .gbt{color:#5b3fa8;}
+.gb-arc{background:#E6F0FC;border:1.5px solid #185fa5;}
+.gb-arc .gbt{color:#0c447c;}
+.gb-ceo{background:#FAF3E0;border:1.5px solid #C4933F;}
+.gb-ceo .gbt{color:#854F0B;}
+.gb-grc{background:#FEF4E6;border:1.5px solid #C4933F;}
+.gb-grc .gbt{color:#854F0B;}
+.gb-exco{background:#f5f5f3;border:1.5px solid #ccc;}
+.gbt{font-size:11px;font-weight:700;margin-bottom:2px;}
+.gbs{font-size:10px;color:#666;}
+.gov-arrow{font-size:11px;color:#bbb;text-align:center;padding:2px 0;}
+
+/* Process flow */
+.flow-steps{display:flex;gap:0;align-items:stretch;overflow-x:auto;padding-bottom:8px;margin-bottom:1rem;}
+.flow-step{display:flex;flex-direction:column;align-items:center;min-width:120px;flex:1;position:relative;}
+.flow-step:not(:last-child)::after{content:'▶';position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-size:14px;color:#C4933F;z-index:1;}
+.fs-box{background:#1A2C4E;border-radius:8px;padding:10px 8px;text-align:center;width:100%;margin-bottom:6px;flex:1;display:flex;flex-direction:column;justify-content:center;}
+.fs-num{font-size:10px;font-weight:700;color:#C4933F;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;}
+.fs-title{font-size:11px;font-weight:600;color:#fff;line-height:1.3;}
+.fs-sub{font-size:10px;color:rgba(255,255,255,.65);margin-top:3px;line-height:1.3;}
+.fs-owner{font-size:10px;background:#FAF3E0;color:#854F0B;padding:3px 6px;border-radius:4px;font-weight:600;text-align:center;border:0.5px solid #C4933F;}
+.flow-step:not(:last-child){margin-right:20px;}
+
+/* IO Box */
+.io-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem;}
+.io-box{border-radius:8px;padding:12px;}
+.io-in{background:#E6F0FC;border:1px solid #c8d8f5;}
+.io-out{background:#e6f5ee;border:1px solid #a8d8be;}
+.io-title{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px;}
+.io-in .io-title{color:#0c447c;}
+.io-out .io-title{color:#1a6e3c;}
+.io-items{font-size:11px;color:#333;line-height:1.7;}
+.io-item{display:flex;align-items:flex-start;gap:5px;}
+.io-item::before{content:'→';flex-shrink:0;font-weight:700;}
+.io-in .io-item::before{color:#185fa5;}
+.io-out .io-item::before{color:#1d9e75;}
+
+/* RACI */
+.raci-table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:1rem;}
+.raci-table th{background:#1A2C4E;color:#fff;padding:7px 10px;text-align:center;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
+.raci-table th:first-child{text-align:left;}
+.raci-table td{padding:7px 10px;border-bottom:0.5px solid #f0f0ee;text-align:center;vertical-align:middle;}
+.raci-table td:first-child{text-align:left;font-weight:500;color:#333;}
+.raci-table tr:last-child td{border-bottom:none;}
+.raci-table tr:hover td{background:#fafaf8;}
+.r-r{background:#fce8e8;color:#a32d2d;font-weight:700;border-radius:4px;padding:3px 8px;display:inline-block;font-size:10px;}
+.r-a{background:#fef4e6;color:#854F0B;font-weight:700;border-radius:4px;padding:3px 8px;display:inline-block;font-size:10px;}
+.r-c{background:#e6f0fc;color:#0c447c;font-weight:700;border-radius:4px;padding:3px 8px;display:inline-block;font-size:10px;}
+.r-i{background:#f5f5f3;color:#666;font-weight:700;border-radius:4px;padding:3px 8px;display:inline-block;font-size:10px;}
+.raci-legend{display:flex;gap:10px;font-size:11px;margin-bottom:1rem;flex-wrap:wrap;}
+.raci-legend span{display:flex;align-items:center;gap:5px;}
+
+/* Systems */
+.sys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:1rem;}
+.sys-box{background:#f8f8f6;border-radius:8px;padding:10px;border:0.5px solid #e5e5e5;}
+.sys-icon{font-size:18px;margin-bottom:4px;}
+.sys-name{font-size:11px;font-weight:600;margin-bottom:2px;}
+.sys-role{font-size:10px;color:#888;line-height:1.4;}
+
+/* Metrics */
+.met-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1.25rem;}
+.met{background:#f8f8f6;border-radius:8px;padding:1rem;position:relative;overflow:hidden;}
+.met::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:#C4933F;}
+.ml{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#888;margin-bottom:4px;}
+.mv{font-size:22px;font-weight:600;font-family:monospace;line-height:1;}
+.md{font-size:11px;color:#999;margin-top:2px;}
+.md.g{color:#1a6e3c;}.md.r{color:#a32d2d;}.md.a{color:#854F0B;}
+
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#888;padding:7px 10px;text-align:left;border-bottom:0.5px solid #e0e0e0;background:#f8f8f6;}
+.tbl td{font-size:11px;padding:8px 10px;border-bottom:0.5px solid #f0f0ee;vertical-align:middle;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:#fafaf8;}
+
+.pbw{width:100%;background:#e5e5e5;border-radius:3px;height:5px;overflow:hidden;margin-top:4px;}
+.pb{height:5px;border-radius:3px;}
+.pbg{background:#1d9e75;}.pba{background:#BA7517;}.pbr{background:#e24b4a;}
+
+.committee-card{background:#f8f8f6;border-radius:8px;padding:12px;border-left:3px solid;}
+.cc-board{border-color:#9b8dd4;}
+.cc-arc{border-color:#185fa5;}
+.cc-grc{border-color:#C4933F;}
+.cc-inv{border-color:#1d9e75;}
+.cc-rem{border-color:#666;}
+.cc-title{font-size:12px;font-weight:700;margin-bottom:3px;}
+.cc-meta{font-size:11px;color:#666;line-height:1.5;}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">GRC operating model — vision, three lines of defence, governance structure, and five end-to-end process lifecycle architectures with RACI matrices</h2>
+
+<div class="shell">
+
+<div class="top-bar">
+  <div class="brand">
+    <div class="logo">DG</div>
+    <div>
+      <div class="brand-text">GRC operating model</div>
+      <div class="brand-sub">The backbone of everything</div>
+    </div>
+  </div>
+  <div class="top-right">
+    <div>Group Holdings (Pty) Ltd · Divan Gerber, Head of GRC</div>
+    <div><strong>Version 3.0</strong> · Board approved January 2025</div>
+  </div>
+</div>
+
+<div class="section-nav">
+  <div class="snav active" onclick="showSection('overview')">2.1 Operating model overview</div>
+  <div class="snav" onclick="showSection('lifecycle')">2.2 Process architecture</div>
+</div>
+
+<!-- ═══════════════════ 2.1 OVERVIEW ═══════════════════ -->
+<div id="sec-overview" class="page active">
+
+  <!-- Sub-nav -->
+  <div class="sub-nav">
+    <div class="subnav active" onclick="showOverview('vision')">Vision and principles</div>
+    <div class="subnav" onclick="showOverview('3lod')">Three lines of defence</div>
+    <div class="subnav" onclick="showOverview('governance')">Governance structure</div>
+  </div>
+
+  <!-- VISION -->
+  <div id="ov-vision" class="lifecycle-panel active" style="padding:1.25rem;">
+    <div class="ph">
+      <div><div class="pt">GRC vision and operating principles</div><div class="ps">The philosophical foundation from which all process, structure, and control design flows</div></div>
+      <span class="bdg bg2">Board endorsed · Jan 2025</span>
+    </div>
+
+    <div class="card" style="border-left:4px solid #C4933F;">
+      <div class="card-title">GRC vision statement</div>
+      <div style="font-size:14px;font-style:italic;line-height:1.8;color:#1A2C4E;padding:12px 16px;background:#FAF3E0;border-radius:8px;">
+        "To be a GRC function that transforms regulatory obligation into organisational strength — building a culture where every employee understands their risk responsibilities, every control is purposefully designed, and the Board receives the independent assurance it needs to govern with confidence."
+      </div>
+      <div style="margin-top:12px;font-size:11px;color:#888;">— Divan Gerber, Head of GRC · January 2025</div>
+    </div>
+
+    <div class="sec">Eight operating principles</div>
+    <div class="principle-grid">
+      <div class="principle" style="border-color:#E24B4A;">
+        <div style="font-size:11px;font-weight:700;color:#A32D2D;margin-bottom:4px;">1 — Independence before influence</div>
+        <div style="font-size:11px;color:#555;line-height:1.5;">GRC reports functionally to the ARC Chair — not filtered through the CEO. The Head of GRC has the authority and the obligation to report what the Board needs to know, not what management wants them to hear.</div>
+      </div>
+      <div class="principle" style="border-color:#C4933F;">
+        <div style="font-size:11px;font-weight:700;color:#854F0B;margin-bottom:4px;">2 — Risk ownership in the first line</div>
+        <div style="font-size:11px;color:#555;line-height:1.5;">GRC designs frameworks; Department Heads own risks. This separation is non-negotiable. GRC challenges, monitors, and reports — but never replaces — first-line accountability. No HOD may delegate their risk ownership to GRC.</div>
+      </div>
+      <div class="principle" style="border-color:#185FA5;">
+        <div style="font-size:11px;font-weight:700;color:#0C447C;margin-bottom:4px;">3 — Controls that prevent, not just detect</div>
+        <div style="font-size:11px;color:#555;line-height:1.5;">RCF-2025-007 demonstrated that detection controls (transaction monitoring) saved the Group — but only because preventive controls failed. The programme deliberately prioritises system-enforced preventive controls over manual checks.</div>
+      </div>
+      <div class="principle" style="border-color:#1D9E75;">
+        <div style="font-size:11px;font-weight:700;color:#1a6e3c;margin-bottom:4px;">4 — Proactive regulatory engagement</div>
+        <div style="font-size:11px;color:#555;line-height:1.5;">The Group's relationship with FSCA, FIC, SARB, and the Information Regulator is built on proactive disclosure, not defensive management. Self-reporting problems before they are discovered consistently produces better regulatory outcomes.</div>
+      </div>
+      <div class="principle" style="border-color:#9b8dd4;">
+        <div style="font-size:11px;font-weight:700;color:#5b3fa8;margin-bottom:4px;">5 — Substance before documentation</div>
+        <div style="font-size:11px;color:#555;line-height:1.5;">A policy that nobody follows is worse than no policy — it creates false assurance. GRC measures control effectiveness through testing, not through the existence of documentation. Every policy must be lived, not just filed.</div>
+      </div>
+      <div class="principle" style="border-color:#666;">
+        <div style="font-size:11px;font-weight:700;color:#333;margin-bottom:4px;">6 — Proportionality to risk</div>
+        <div style="font-size:11px;color:#555;line-height:1.5;">Control design is proportionate to risk severity. Zero-tolerance risks receive system-enforced, auditable, dual-approval controls. Low-risk areas receive lighter-touch monitoring. Over-controlling low-risk areas wastes resources and dilutes attention on what matters.</div>
+      </div>
+      <div class="principle" style="border-color:#C4933F;">
+        <div style="font-size:11px;font-weight:700;color:#854F0B;margin-bottom:4px;">7 — Evidence-based assurance</div>
+        <div style="font-size:11px;color:#555;line-height:1.5;">Every rating, opinion, and dashboard number must be traceable to evidence. The Board has the right to ask for the underlying data behind any GRC metric and receive a complete, documented answer. Opinion without evidence is not assurance.</div>
+      </div>
+      <div class="principle" style="border-color:#E24B4A;">
+        <div style="font-size:11px;font-weight:700;color:#A32D2D;margin-bottom:4px;">8 — Continuous improvement</div>
+        <div style="font-size:11px;color:#555;line-height:1.5;">The GRC programme treats every near-miss, audit finding, and regulatory observation as an improvement opportunity. The lessons learned log is not a formality — it is the primary mechanism by which the programme learns and adapts.</div>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <div class="card-title">What GRC is — and is not</div>
+        <div class="sec">GRC IS</div>
+        <div class="fld"><div class="fl">An oversight function</div><div class="fv">Independent second-line that monitors whether the first line is managing risks and controls effectively.</div></div>
+        <div class="fld"><div class="fl">A framework designer</div><div class="fv">GRC designs the risk register, the control framework, the compliance programme — but does not operate first-line controls.</div></div>
+        <div class="fld"><div class="fl">A regulatory interface</div><div class="fv">Sole point of contact for all regulators. Manages all incoming and outgoing regulatory correspondence.</div></div>
+        <div class="fld"><div class="fl">A Board assurance function</div><div class="fv">Reports independently to the ARC. Provides the Board with an objective picture of the Group's risk and compliance position.</div></div>
+        <div class="sec">GRC IS NOT</div>
+        <div class="fld"><div class="fl">A compliance police</div><div class="fv">GRC is a business partner that enables HODs to manage risk — not an enforcement body that penalises first-line staff.</div></div>
+        <div class="fld"><div class="fl">A processor of transactions</div><div class="fv">GRC does not process payments, onboard clients, submit returns, or operate any production system. That is the first line.</div></div>
+        <div class="fld"><div class="fl">An extension of Internal Audit</div><div class="fv">GRC (second line) and IA (third line) are independent peers. IA audits GRC. They coordinate but do not merge.</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">GRC programme metrics — current health</div>
+        <div class="met-grid">
+          <div class="met"><div class="ml">Compliance score</div><div class="mv">94%</div><div class="md g">↑ 3pp vs Q1</div></div>
+          <div class="met"><div class="ml">Programme maturity</div><div class="mv">3.1</div><div class="md a">Target 4.0 — 2027</div></div>
+          <div class="met"><div class="ml">Submission timeliness</div><div class="mv">100%</div><div class="md g">12 of 12 YTD</div></div>
+          <div class="met"><div class="ml">Critical risks open</div><div class="mv">3</div><div class="md r">All with plans</div></div>
+        </div>
+        <div style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;"><span>Governance</span><span>88%</span></div><div class="pbw"><div class="pb pbg" style="width:88%;"></div></div></div>
+        <div style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;"><span>FICA / AML</span><span>91%</span></div><div class="pbw"><div class="pb pbg" style="width:91%;"></div></div></div>
+        <div style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;"><span>Compliance mgmt</span><span>94%</span></div><div class="pbw"><div class="pb pbg" style="width:94%;"></div></div></div>
+        <div style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;"><span>POPIA</span><span>78%</span></div><div class="pbw"><div class="pb pba" style="width:78%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;"><span>Technology</span><span>46%</span></div><div class="pbw"><div class="pb pbr" style="width:46%;"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3LoD -->
+  <div id="ov-3lod" class="lifecycle-panel" style="padding:1.25rem;">
+    <div class="ph">
+      <div><div class="pt">Three lines of defence — practical implementation</div><div class="ps">IIA 2020 Three Lines Model · King IV Principle 15 · How it works in practice, not just on paper</div></div>
+      <span class="bdg bs">Board approved · Jan 2025</span>
+    </div>
+
+    <!-- Governing body -->
+    <div style="background:#F3F0FA;border:1.5px solid #9b8dd4;border-radius:10px;padding:14px 20px;margin-bottom:8px;text-align:center;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5b3fa8;margin-bottom:3px;">Governing body</div>
+      <div style="font-size:14px;font-weight:700;color:#2d1a6e;margin-bottom:3px;">Board of Directors and Audit and Risk Committee (ARC)</div>
+      <div style="font-size:11px;color:#6b5bbf;">Sets risk appetite · Approves GRC charter and audit plan · Receives independent assurance from all three lines · ARC Chair has direct, unfiltered access to both the CAE and the Head of GRC</div>
+    </div>
+    <div style="text-align:center;font-size:9px;color:#bbb;letter-spacing:.06em;text-transform:uppercase;padding:4px 0;">↓ direction, accountability and assurance reporting ↓</div>
+
+    <div class="lod-grid">
+      <div class="lod-box lod-1">
+        <div class="lod-num">First line</div>
+        <div class="lod-title">Business management</div>
+        <div class="lod-sub">Own and manage risk</div>
+        <ul class="lod-items">
+          <li>Own all risks in their BU risk register</li>
+          <li>Operate daily preventive and detective controls</li>
+          <li>Implement policies and procedures</li>
+          <li>Quarterly MSA — self-certify controls</li>
+          <li>Escalate incidents within 24 hours</li>
+          <li>Never delegate risk ownership to GRC</li>
+        </ul>
+        <div class="lod-person">7 Department Heads (HODs)</div>
+        <div style="margin-top:8px;padding:8px;background:rgba(29,158,117,.1);border-radius:6px;font-size:11px;color:#0f6e4a;">
+          <strong>What good looks like:</strong> HOD opens every risk conversation with their team. They know their top 5 risks without looking at the register. They escalate issues to GRC before GRC finds them.
+        </div>
+      </div>
+
+      <div class="lod-box lod-2">
+        <div class="lod-num">Second line</div>
+        <div class="lod-title">GRC oversight</div>
+        <div class="lod-sub">Design · Monitor · Challenge · Report</div>
+        <ul class="lod-items">
+          <li>Design risk and compliance frameworks</li>
+          <li>Set standards, policies, and thresholds</li>
+          <li>Monitor first-line control effectiveness</li>
+          <li>Challenge overstated MSA ratings</li>
+          <li>Manage all regulatory relationships</li>
+          <li>Issue compliance opinions to business</li>
+          <li>Report independently to ARC — no CEO filter</li>
+        </ul>
+        <div class="lod-person">Divan Gerber + 6 GRC staff</div>
+        <div style="margin-top:8px;padding:8px;background:rgba(196,147,63,.1);border-radius:6px;font-size:11px;color:#854F0B;">
+          <strong>What good looks like:</strong> GRC challenges the first line's self-assessment when the evidence doesn't support it. GRC raises uncomfortable findings. GRC tells the Board what it needs to hear.
+        </div>
+      </div>
+
+      <div class="lod-box lod-3">
+        <div class="lod-num">Third line</div>
+        <div class="lod-title">Internal audit</div>
+        <div class="lod-sub">Independent assurance to ARC</div>
+        <ul class="lod-items">
+          <li>Annual risk-based audit plan — ARC approved</li>
+          <li>Independent of both first and second lines</li>
+          <li>Audits the GRC function itself (every 2 years)</li>
+          <li>Issues findings with ratings and deadlines</li>
+          <li>Follows up until all findings are closed</li>
+          <li>External quality assurance every 3 years</li>
+        </ul>
+        <div class="lod-person">CAE — functionally reports to ARC Chair</div>
+        <div style="margin-top:8px;padding:8px;background:rgba(24,95,165,.1);border-radius:6px;font-size:11px;color:#0c447c;">
+          <strong>What good looks like:</strong> IA finds things that GRC monitoring missed. IA's audit of the GRC function itself is the highest-value engagement — it provides the Board with independent assurance on the assurance function.
+        </div>
+      </div>
+    </div>
+
+    <div class="interact-label">← GRC challenges and monitors first line · IA audits both first and second lines · All three lines report to ARC independently →</div>
+
+    <!-- Management layer -->
+    <div style="background:#f7f7f5;border:1px solid #d5d5d0;border-radius:8px;padding:10px 16px;margin:8px 0 1rem;display:flex;align-items:center;justify-content:space-between;">
+      <div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:2px;">Executive management layer</div>
+        <div style="font-size:12px;font-weight:700;color:#333;">CEO directs first and second lines · Does NOT direct third line (Internal Audit)</div>
+        <div style="font-size:11px;color:#666;">GRC reports administratively to CEO but functionally to ARC — protecting independence from executive influence</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;">
+        <span class="bdg bs" style="font-size:10px;">First line ← CEO direction</span>
+        <span class="bdg bw" style="font-size:10px;">Second line ← CEO admin only</span>
+        <span class="bdg bi" style="font-size:10px;">Third line → ARC Chair only</span>
+      </div>
+    </div>
+
+    <!-- Common failure modes -->
+    <div class="card">
+      <div class="card-title">Common 3LoD failure modes — and how this programme prevents them</div>
+      <table class="tbl">
+        <thead><tr><th>Failure mode</th><th>How it appears</th><th>Prevention mechanism in this programme</th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight:500;">First line abdicates to GRC</td><td>HODs say "GRC will sort it" and don't engage with their own risks</td><td>Quarterly MSA self-certification — HODs personally attest to control effectiveness. GRC challenges, but does not complete the MSA for them.</td></tr>
+          <tr><td style="font-weight:500;">GRC becomes a box-ticker</td><td>GRC monitors compliance documentation rather than actual risk exposure</td><td>GRC conducts control testing (not just document review) and challenges MSA ratings when the evidence doesn't stack up. RCF-2025-007 response was evidence-led.</td></tr>
+          <tr><td style="font-weight:500;">GRC and IA duplicate work</td><td>Both second and third lines audit the same low-risk areas while high-risk areas get no independent coverage</td><td>Combined assurance framework (AU-02) — Divan Gerber and CAE align annually on coverage. GRC monitoring results shared before each IA engagement.</td></tr>
+          <tr><td style="font-weight:500;">CEO filters GRC's Board reports</td><td>Management removes uncomfortable findings before Board sees them</td><td>GRC programme charter clause 3.1 gives Divan Gerber direct ARC Chair access. Clause 3.2 protects against retaliation. Board reports are Divan Gerber's reports, not management's.</td></tr>
+          <tr><td style="font-weight:500;">IA loses independence</td><td>CAE becomes a management consultancy rather than an independent assurance function</td><td>CAE's appointment, performance assessment, and budget are approved by the ARC Chair — not the CEO. IA charter reaffirmed annually by Board.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- GOVERNANCE -->
+  <div id="ov-governance" class="lifecycle-panel" style="padding:1.25rem;">
+    <div class="ph">
+      <div><div class="pt">Governance structure — committees and reporting lines</div><div class="ps">All GRC governance bodies, their mandates, composition, and reporting relationships</div></div>
+      <span class="bdg bs">King IV aligned</span>
+    </div>
+
+    <div style="margin-bottom:1.25rem;">
+      <!-- Governance hierarchy -->
+      <div class="gov-row"><div class="gov-box gb-board"><div class="gbt">Board of Directors</div><div class="gbs">9 members (majority independent NEDs) · Sets strategy and risk appetite · Annual GRC programme report</div></div></div>
+      <div class="gov-arrow">↓ · ↓ · ↓</div>
+      <div class="gov-row">
+        <div class="gov-box gb-arc"><div class="gbt">Audit and Risk Committee (ARC)</div><div class="gbs">3 independent NEDs · Dr. N. Sithole (Chair) · Quarterly GRC reports · Combined assurance plan</div></div>
+        <div class="gov-box" style="background:#F0EBF8;border:1.5px solid #9b8dd4;min-width:130px;"><div class="gbt" style="color:#5b3fa8;">Investment Committee</div><div class="gbs">CIO chairs · Monthly · Reg 28 · IPS compliance</div></div>
+        <div class="gov-box" style="background:#f8f8f6;border:1.5px solid #ccc;min-width:130px;"><div class="gbt" style="color:#333;">RemCo</div><div class="gbs">NED chairs · Annual · KI remuneration and F&P</div></div>
+      </div>
+      <div class="gov-arrow">↓</div>
+      <div class="gov-row"><div class="gov-box gb-ceo"><div class="gbt">Chief Executive Officer (CEO) — S. Dlamini</div><div class="gbs">Administrative line for GRC · Approves GRC budget · Cannot filter Board reports · Monthly ExCo dashboard recipient</div></div></div>
+      <div class="gov-arrow">↓ · ↓</div>
+      <div class="gov-row">
+        <div class="gov-box gb-grc"><div class="gbt">GRC Committee</div><div class="gbs">Monthly · Divan Gerber chairs · All policy approvals · Incident review · Combined assurance coordination</div></div>
+        <div class="gov-box gb-exco"><div class="gbt">Executive Committee (ExCo)</div><div class="gbs">Monthly · CEO chairs · Monthly GRC dashboard · Risk appetite in practice · HOD risk ownership accountability</div></div>
+      </div>
+      <div class="gov-arrow">↓</div>
+      <div class="gov-row"><div class="gov-box" style="background:#e6f7f2;border:1.5px solid #1d9e75;min-width:130px;"><div class="gbt" style="color:#0f6e4a;">Department Heads — First Line</div><div class="gbs">7 HODs · Quarterly risk owner reports · MSA quarterly · Escalation within 24 hours</div></div></div>
+    </div>
+
+    <div class="three">
+      <div class="committee-card cc-arc">
+        <div class="cc-title">Audit and Risk Committee (ARC)</div>
+        <div class="cc-meta">
+          <strong>Chair:</strong> Dr. N. Sithole (Independent NED)<br>
+          <strong>Members:</strong> 2 independent NEDs<br>
+          <strong>Frequency:</strong> Quarterly + ad hoc on material events<br>
+          <strong>GRC reports:</strong> Quarterly Board GRC report, combined assurance plan, annual GRC programme report<br>
+          <strong>Key resolutions:</strong> GRC charter, IA charter, risk appetite statement, GRC budget, audit findings approval
+        </div>
+      </div>
+      <div class="committee-card cc-grc">
+        <div class="cc-title">GRC Committee</div>
+        <div class="cc-meta">
+          <strong>Chair:</strong> Divan Gerber (Head of GRC)<br>
+          <strong>Members:</strong> Risk Manager, Compliance Officer, MLCO, Legal Counsel, CFO (standing invitees: IT Manager, HODs as required)<br>
+          <strong>Frequency:</strong> Monthly<br>
+          <strong>Mandate:</strong> Policy approval, incident review, compliance obligation monitoring, combined assurance coordination, MSA challenge process<br>
+          <strong>Reports to:</strong> ARC quarterly via Head of GRC
+        </div>
+      </div>
+      <div class="committee-card cc-inv">
+        <div class="cc-title">Investment Committee</div>
+        <div class="cc-meta">
+          <strong>Chair:</strong> CIO<br>
+          <strong>Members:</strong> CEO, CFO, Compliance Officer, 2 independent external experts<br>
+          <strong>Frequency:</strong> Monthly<br>
+          <strong>GRC interface:</strong> Compliance Officer attends as observer. Reg 28 status tabled monthly. IPS amendments require GRC sign-off before Board. Pre-trade compliance report reviewed at every meeting.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">GRC team structure — roles and responsibilities</div>
+      <table class="tbl">
+        <thead><tr><th>Role</th><th>Person</th><th>FSCA KI</th><th>Qualifications</th><th>Primary responsibilities</th><th>Reporting line</th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight:500;">Head of GRC</td><td>Divan Gerber</td><td><span class="bdg bs" style="font-size:9px;">Approved</span></td><td>LLB, PGDip Compliance</td><td>Programme leadership, ARC reporting, regulatory relationship management, charter compliance, strategic GRC</td><td>Functionally: ARC Chair | Admin: CEO</td></tr>
+          <tr><td style="font-weight:500;">Risk Manager</td><td>Thabo Mokoena</td><td><span class="bdg bn" style="font-size:9px;">N/A</span></td><td>CRM, ISO 31000 (recert Sep 2025)</td><td>Risk register management, KRI library, control effectiveness testing, MSA facilitation, combined assurance coordination</td><td>Head of GRC</td></tr>
+          <tr><td style="font-weight:500;">Compliance Officer</td><td>Naledi Pieterse</td><td><span class="bdg bs" style="font-size:9px;">Approved</span></td><td>B.Com Law, RE5</td><td>Regulatory universe management, submission tracker, compliance monitoring programme, regulatory change alerts, Reg 28 oversight</td><td>Head of GRC</td></tr>
+          <tr><td style="font-weight:500;">MLCO</td><td>Kagiso Dlamini</td><td><span class="bdg bs" style="font-size:9px;">Approved</span></td><td>ACAMS, LL.B</td><td>AML programme management, CDD/EDD oversight, STR/CTR filings, PEP register, FIC liaison, transaction monitoring</td><td>Head of GRC</td></tr>
+          <tr><td style="font-weight:500;">Governance Analyst</td><td>Sibongile Mthembu</td><td><span class="bdg bn" style="font-size:9px;">N/A</span></td><td>BCom, Corporate Governance</td><td>Policy library management, Board pack production, King IV register, committee administration, regulatory correspondence register</td><td>Head of GRC</td></tr>
+          <tr><td style="font-weight:500;">Risk Analysts × 2</td><td>Two analysts</td><td><span class="bdg bn" style="font-size:9px;">N/A</span></td><td>BCom Risk / Finance</td><td>BU risk register support, control testing fieldwork, KRI data collection and reporting, document management</td><td>Risk Manager</td></tr>
+          <tr><td style="font-weight:500;">AML Analyst</td><td><span style="color:#a32d2d;font-weight:500;">VACANCY — hire Sep 2025</span></td><td><span class="bdg bn" style="font-size:9px;">N/A</span></td><td>ACAMS (preferred), AML experience</td><td>Transaction monitoring alert reviews, CDD file review, sanctions screening management, STR preparation support, MLCO capacity relief</td><td>MLCO</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div><!-- end overview page -->
+
+<!-- ═══════════════════ 2.2 LIFECYCLE ═══════════════════ -->
+<div id="sec-lifecycle" class="page">
+  <div class="sub-nav">
+    <div class="subnav active" onclick="showLifecycle('risk')">Risk management</div>
+    <div class="subnav" onclick="showLifecycle('control')">Control lifecycle</div>
+    <div class="subnav" onclick="showLifecycle('issue')">Issue management</div>
+    <div class="subnav" onclick="showLifecycle('policy')">Policy lifecycle</div>
+    <div class="subnav" onclick="showLifecycle('compliance')">Compliance lifecycle</div>
+  </div>
+
+  <!-- RISK MANAGEMENT LIFECYCLE -->
+  <div id="lc-risk" class="lifecycle-panel active" style="padding:1.25rem;">
+    <div class="ph">
+      <div><div class="pt">Risk management lifecycle</div><div class="ps">End-to-end process from risk identification through treatment, monitoring, and reporting</div></div>
+      <span class="bdg bg2">ISO 31000 aligned</span>
+    </div>
+
+    <div class="card-title">Process flow — 7 stages</div>
+    <div class="flow-steps">
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 1</div><div class="fs-title">Risk identification</div><div class="fs-sub">HOD workshops, regulatory horizon scan, incident triggers, emerging risk watch list</div></div><div class="fs-owner">HOD + Risk Manager</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 2</div><div class="fs-title">Risk assessment</div><div class="fs-sub">Likelihood × impact scoring, inherent rating, risk category classification, risk register entry</div></div><div class="fs-owner">Risk Manager</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 3</div><div class="fs-title">Control identification</div><div class="fs-sub">Map existing controls, identify gaps, assess control design adequacy, link KRIs</div></div><div class="fs-owner">Risk Manager + HOD</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 4</div><div class="fs-title">Residual risk rating</div><div class="fs-sub">Post-control likelihood × impact, compare to risk appetite, escalate if above tolerance</div></div><div class="fs-owner">Risk Manager + GRC</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 5</div><div class="fs-title">Treatment planning</div><div class="fs-sub">Reduce / accept / transfer / avoid. Specific actions, owners, budgets, target dates</div></div><div class="fs-owner">HOD + GRC</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 6</div><div class="fs-title">KRI monitoring</div><div class="fs-sub">Monthly KRI update, green/amber/red threshold alerts, escalation to Divan Gerber on breach</div></div><div class="fs-owner">Risk Manager</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 7</div><div class="fs-title">Reporting</div><div class="fs-sub">Quarterly HOD risk owner reports, monthly ExCo dashboard, quarterly ARC Board report</div></div><div class="fs-owner">Divan Gerber</div></div>
+    </div>
+
+    <div class="io-grid">
+      <div class="io-box io-in">
+        <div class="io-title">Inputs</div>
+        <div class="io-items">
+          <div class="io-item">Business unit risk workshops (quarterly)</div>
+          <div class="io-item">Regulatory horizon scan — FSCA, FIC, SARB publications</div>
+          <div class="io-item">Incident reports and near-miss notifications</div>
+          <div class="io-item">Internal audit findings and external audit management letter</div>
+          <div class="io-item">MSA self-assessments from 7 HODs</div>
+          <div class="io-item">Control effectiveness testing results (KCIs)</div>
+          <div class="io-item">Board risk appetite statement and tolerance thresholds</div>
+        </div>
+      </div>
+      <div class="io-box io-out">
+        <div class="io-title">Outputs</div>
+        <div class="io-items">
+          <div class="io-item">Group Risk Register (42 risks — updated quarterly)</div>
+          <div class="io-item">7 × BU risk registers (tailored to each HOD)</div>
+          <div class="io-item">Risk treatment plans for all critical and high risks</div>
+          <div class="io-item">KRI dashboard — 24 indicators (updated monthly)</div>
+          <div class="io-item">Quarterly risk owner reports — per HOD</div>
+          <div class="io-item">ARC quarterly risk register summary</div>
+          <div class="io-item">Annual risk appetite statement update for Board</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-title">RACI matrix — risk management lifecycle</div>
+    <div class="raci-legend">
+      <span><span class="r-r">R</span> Responsible — does the work</span>
+      <span><span class="r-a">A</span> Accountable — approves and owns</span>
+      <span><span class="r-c">C</span> Consulted — input before</span>
+      <span><span class="r-i">I</span> Informed — notified after</span>
+    </div>
+    <table class="raci-table">
+      <thead>
+        <tr>
+          <th style="min-width:180px;">Process step</th>
+          <th>Head of GRC</th>
+          <th>Risk Manager</th>
+          <th>Compliance Off.</th>
+          <th>MLCO</th>
+          <th>HOD (1st line)</th>
+          <th>CEO / ExCo</th>
+          <th>ARC / Board</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Risk identification and categorisation</td><td><span class="r-a">A</span></td><td><span class="r-r">R</span></td><td><span class="r-c">C</span></td><td><span class="r-c">C</span></td><td><span class="r-r">R</span></td><td><span class="r-i">I</span></td><td><span class="r-i">I</span></td></tr>
+        <tr><td>Inherent risk scoring</td><td><span class="r-a">A</span></td><td><span class="r-r">R</span></td><td><span class="r-c">C</span></td><td><span class="r-c">C</span></td><td><span class="r-c">C</span></td><td></td><td></td></tr>
+        <tr><td>Control mapping and gap assessment</td><td><span class="r-a">A</span></td><td><span class="r-r">R</span></td><td><span class="r-c">C</span></td><td><span class="r-c">C</span></td><td><span class="r-c">C</span></td><td></td><td></td></tr>
+        <tr><td>Residual risk rating and appetite check</td><td><span class="r-a">A</span></td><td><span class="r-r">R</span></td><td><span class="r-c">C</span></td><td></td><td><span class="r-i">I</span></td><td><span class="r-i">I</span></td><td></td></tr>
+        <tr><td>Treatment plan development</td><td><span class="r-c">C</span></td><td><span class="r-r">R</span></td><td><span class="r-c">C</span></td><td><span class="r-c">C</span></td><td><span class="r-a">A</span></td><td><span class="r-i">I</span></td><td></td></tr>
+        <tr><td>Treatment plan approval</td><td><span class="r-a">A</span></td><td><span class="r-c">C</span></td><td></td><td></td><td><span class="r-r">R</span></td><td><span class="r-c">C</span></td><td></td></tr>
+        <tr><td>Monthly KRI monitoring and update</td><td><span class="r-a">A</span></td><td><span class="r-r">R</span></td><td><span class="r-c">C</span></td><td><span class="r-c">C</span></td><td><span class="r-i">I</span></td><td></td><td></td></tr>
+        <tr><td>KRI breach escalation</td><td><span class="r-r">R</span></td><td><span class="r-r">R</span></td><td></td><td></td><td><span class="r-i">I</span></td><td><span class="r-a">A</span></td><td><span class="r-i">I</span></td></tr>
+        <tr><td>Quarterly Board risk register report</td><td><span class="r-r">R</span></td><td><span class="r-c">C</span></td><td><span class="r-c">C</span></td><td><span class="r-c">C</span></td><td><span class="r-i">I</span></td><td><span class="r-i">I</span></td><td><span class="r-a">A</span></td></tr>
+        <tr><td>Annual risk appetite statement review</td><td><span class="r-r">R</span></td><td><span class="r-c">C</span></td><td><span class="r-c">C</span></td><td></td><td></td><td><span class="r-c">C</span></td><td><span class="r-a">A</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="card-title" style="margin-top:1rem;">Systems used</div>
+    <div class="sys-grid">
+      <div class="sys-box"><div class="sys-icon">📊</div><div class="sys-name">Excel (current)</div><div class="sys-role">Group Risk Register · BU registers · KRI tracking — manual, quarterly refresh</div></div>
+      <div class="sys-box"><div class="sys-icon">🖥</div><div class="sys-name">GRC Platform (FY2026)</div><div class="sys-role">Automated risk register · Real-time KRI dashboards · Workflow alerts · Treatment plan tracking</div></div>
+      <div class="sys-box"><div class="sys-icon">📧</div><div class="sys-name">Microsoft 365 / Teams</div><div class="sys-role">KRI breach alerts · HOD risk review meetings · Escalation communications</div></div>
+      <div class="sys-box"><div class="sys-icon">📋</div><div class="sys-name">SharePoint</div><div class="sys-role">Risk register document library · Treatment plan storage · MSA form hosting</div></div>
+    </div>
+  </div>
+
+  <!-- CONTROL LIFECYCLE -->
+  <div id="lc-control" class="lifecycle-panel" style="padding:1.25rem;">
+    <div class="ph">
+      <div><div class="pt">Control lifecycle</div><div class="ps">From control design through implementation, testing, effectiveness rating, and remediation</div></div>
+      <span class="bdg bg2">COSO aligned · 68 key controls</span>
+    </div>
+
+    <div class="card-title">Process flow — 6 stages</div>
+    <div class="flow-steps">
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 1</div><div class="fs-title">Control design</div><div class="fs-sub">Risk-led design. Preventive first. System-enforced where possible. Proportionate to risk level.</div></div><div class="fs-owner">Risk Manager + GRC</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 2</div><div class="fs-title">Implementation</div><div class="fs-sub">HOD embeds control in operations. IT implements system gates. Training delivered. Control owner named.</div></div><div class="fs-owner">HOD + IT</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 3</div><div class="fs-title">Testing</div><div class="fs-sub">GRC tests controls per the testing calendar. Sample-based for key controls. Evidence documented in working papers.</div></div><div class="fs-owner">Risk Manager</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 4</div><div class="fs-title">Effectiveness rating</div><div class="fs-sub">1–5 scale. Effective (≥4.0) / Adequate (3.0–3.9) / Weak (&lt;3.0). Findings raised for weak controls.</div></div><div class="fs-owner">Risk Manager + GRC</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 5</div><div class="fs-title">Remediation</div><div class="fs-sub">Weak controls trigger corrective action. HOD owns remediation. GRC monitors. ARC informed for high/critical.</div></div><div class="fs-owner">HOD + GRC</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 6</div><div class="fs-title">Reporting</div><div class="fs-sub">KCI dashboard updated monthly. Control register updated quarterly. ARC report includes effectiveness summary.</div></div><div class="fs-owner">Divan Gerber</div></div>
+    </div>
+
+    <div class="io-grid">
+      <div class="io-box io-in">
+        <div class="io-title">Inputs</div>
+        <div class="io-items">
+          <div class="io-item">Group Risk Register — residual risk ratings</div>
+          <div class="io-item">Regulatory requirements (FICA, POPIA, Reg 28, SARB)</div>
+          <div class="io-item">Annual control testing calendar</div>
+          <div class="io-item">Internal audit findings and recommendations</div>
+          <div class="io-item">External audit management letter observations</div>
+          <div class="io-item">Incident reports — revealing control gaps</div>
+          <div class="io-item">Board risk appetite and tolerance thresholds</div>
+        </div>
+      </div>
+      <div class="io-box io-out">
+        <div class="io-title">Outputs</div>
+        <div class="io-items">
+          <div class="io-item">Control Effectiveness Register — 68 controls rated</div>
+          <div class="io-item">KCI dashboard — 18 key control indicators (monthly)</div>
+          <div class="io-item">Control testing working papers — evidence trail</div>
+          <div class="io-item">Corrective action plans for weak controls</div>
+          <div class="io-item">Management self-assessment (MSA) — first-line self-certification</div>
+          <div class="io-item">SOD matrix — no unmitigated conflicts</div>
+          <div class="io-item">ITGC assessment — annual</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-title">RACI — control lifecycle</div>
+    <table class="raci-table">
+      <thead><tr><th>Process step</th><th>Head of GRC</th><th>Risk Manager</th><th>IT Manager</th><th>HOD (1st line)</th><th>CAE (IA)</th><th>ARC</th></tr></thead>
+      <tbody>
+        <tr><td>Control design and framework update</td><td><span class="r-a">A</span></td><td><span class="r-r">R</span></td><td><span class="r-c">C</span></td><td><span class="r-c">C</span></td><td><span class="r-i">I</span></td><td></td></tr>
+        <tr><td>Control implementation in business unit</td><td><span class="r-c">C</span></td><td><span class="r-c">C</span></td><td><span class="r-r">R</span> (IT controls)</td><td><span class="r-a">A</span></td><td></td><td></td></tr>
+        <tr><td>Annual control testing calendar — approval</td><td><span class="r-a">A</span></td><td><span class="r-r">R</span></td><td></td><td><span class="r-i">I</span></td><td><span class="r-c">C</span></td><td><span class="r-i">I</span></td></tr>
+        <tr><td>Control effectiveness testing — fieldwork</td><td><span class="r-a">A</span></td><td><span class="r-r">R</span></td><td><span class="r-c">C</span> (ITGCs)</td><td><span class="r-c">C</span></td><td><span class="r-i">I</span></td><td></td></tr>
+        <tr><td>Effectiveness rating — 1 to 5 scale</td><td><span class="r-a">A</span></td><td><span class="r-r">R</span></td><td></td><td><span class="r-i">I</span></td><td></td><td></td></tr>
+        <tr><td>MSA self-assessment — first line</td><td><span class="r-c">C</span></td><td><span class="r-r">R</span> (facilitates)</td><td></td><td><span class="r-a">A</span></td><td></td><td></td></tr>
+        <tr><td>GRC challenge of MSA ratings</td><td><span class="r-a">A</span></td><td><span class="r-r">R</span></td><td></td><td><span class="r-i">I</span></td><td></td><td></td></tr>
+        <tr><td>Corrective action for weak controls</td><td><span class="r-c">C</span></td><td><span class="r-c">C</span></td><td><span class="r-r">R</span> (IT)</td><td><span class="r-a">A</span></td><td></td><td></td></tr>
+        <tr><td>ARC quarterly control effectiveness report</td><td><span class="r-r">R</span></td><td><span class="r-c">C</span></td><td></td><td></td><td><span class="r-i">I</span></td><td><span class="r-a">A</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="card-title" style="margin-top:1rem;">Systems</div>
+    <div class="sys-grid">
+      <div class="sys-box"><div class="sys-icon">📊</div><div class="sys-name">Excel (current)</div><div class="sys-role">Control Effectiveness Register · Control testing working papers · KCI tracking</div></div>
+      <div class="sys-box"><div class="sys-icon">🖥</div><div class="sys-name">GRC Platform (FY2026)</div><div class="sys-role">Automated control testing workflow · KCI real-time dashboards · SOD matrix engine</div></div>
+      <div class="sys-box"><div class="sys-icon">🏦</div><div class="sys-name">Core banking / AML system</div><div class="sys-role">Source of truth for AML controls · Transaction monitoring · Immutable audit trail</div></div>
+      <div class="sys-box"><div class="sys-icon">📂</div><div class="sys-name">SharePoint</div><div class="sys-role">Control testing evidence library · MSA form workflow · Working paper storage</div></div>
+    </div>
+  </div>
+
+  <!-- ISSUE MANAGEMENT LIFECYCLE -->
+  <div id="lc-issue" class="lifecycle-panel" style="padding:1.25rem;">
+    <div class="ph">
+      <div><div class="pt">Issue management lifecycle</div><div class="ps">From detection through investigation, treatment, regulatory notification, escalation, and closure</div></div>
+      <span class="bdg bd">Proven in RCF-2025-007</span>
+    </div>
+
+    <div class="card-title">Process flow — 8 stages</div>
+    <div class="flow-steps">
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 1</div><div class="fs-title">Detection</div><div class="fs-sub">TM alert, staff report, audit finding, regulator query, control test failure, or near-miss</div></div><div class="fs-owner">Any employee</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 2</div><div class="fs-title">Reporting to GRC</div><div class="fs-sub">Any employee reports to Divan Gerber within 24 hours. MLCO for AML. Whistle-blower hotline available.</div></div><div class="fs-owner">HOD / any staff</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 3</div><div class="fs-title">Classification</div><div class="fs-sub">GRC classifies: Critical / High / Medium / Low. Critical: ARC Chair within 2 hours. High: CEO within 4 hours.</div></div><div class="fs-owner">Divan Gerber</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 4</div><div class="fs-title">Investigation</div><div class="fs-sub">MLCO or Risk Manager investigates. 5-Whys root cause. Evidence preserved. Legal Counsel engaged if needed.</div></div><div class="fs-owner">MLCO / Risk Mgr</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 5</div><div class="fs-title">Regulatory assessment</div><div class="fs-sub">Does this require FIC notification? FSCA disclosure? POPIA 72-hour report? Legal Counsel reviews.</div></div><div class="fs-owner">Divan Gerber + Legal</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 6</div><div class="fs-title">Treatment plan</div><div class="fs-sub">Corrective action plan approved by Head of GRC. Named owner per action. Target dates. ARC endorsement for material events.</div></div><div class="fs-owner">HOD + GRC</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 7</div><div class="fs-title">Monitoring</div><div class="fs-sub">Weekly tracking of overdue actions. Monthly update to Divan Gerber. Quarterly ARC findings tracker extract.</div></div><div class="fs-owner">Risk Manager</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 8</div><div class="fs-title">Closure + lessons</div><div class="fs-sub">Evidence reviewed by GRC before closure declared. Lessons learned log updated within 10 days. Feed into risk register refresh.</div></div><div class="fs-owner">Divan Gerber</div></div>
+    </div>
+
+    <div class="io-grid">
+      <div class="io-box io-in">
+        <div class="io-title">Inputs</div>
+        <div class="io-items">
+          <div class="io-item">Transaction monitoring alerts from AML system</div>
+          <div class="io-item">Staff incident notifications (24-hour requirement)</div>
+          <div class="io-item">Internal audit findings from CAE</div>
+          <div class="io-item">External audit management letter observations</div>
+          <div class="io-item">Regulatory inspection observations or queries</div>
+          <div class="io-item">Control testing failures from testing programme</div>
+          <div class="io-item">Whistle-blower hotline reports</div>
+        </div>
+      </div>
+      <div class="io-box io-out">
+        <div class="io-title">Outputs</div>
+        <div class="io-items">
+          <div class="io-item">Issue and Findings Tracker — live register</div>
+          <div class="io-item">Investigation report — root cause, 5-Whys</div>
+          <div class="io-item">Corrective action plan (CAP) with named owners</div>
+          <div class="io-item">Regulatory notifications — FIC/FSCA/IR as required</div>
+          <div class="io-item">Near-miss register entry</div>
+          <div class="io-item">Lessons learned log update (within 10 days)</div>
+          <div class="io-item">ARC material event notification and resolution</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-title">RACI — issue management lifecycle</div>
+    <table class="raci-table">
+      <thead><tr><th>Process step</th><th>Head of GRC</th><th>MLCO</th><th>Risk Manager</th><th>Legal Counsel</th><th>HOD (1st line)</th><th>CEO</th><th>ARC Chair</th></tr></thead>
+      <tbody>
+        <tr><td>Incident detection and initial reporting</td><td><span class="r-a">A</span></td><td><span class="r-r">R</span> (AML)</td><td><span class="r-r">R</span> (ops)</td><td></td><td><span class="r-r">R</span></td><td><span class="r-i">I</span></td><td></td></tr>
+        <tr><td>Severity classification</td><td><span class="r-a">A</span></td><td><span class="r-c">C</span></td><td><span class="r-c">C</span></td><td></td><td><span class="r-i">I</span></td><td><span class="r-i">I</span></td><td><span class="r-i">I</span> (critical only)</td></tr>
+        <tr><td>Investigation and root cause analysis</td><td><span class="r-a">A</span></td><td><span class="r-r">R</span> (AML)</td><td><span class="r-r">R</span> (ops/risk)</td><td><span class="r-c">C</span></td><td><span class="r-c">C</span></td><td></td><td></td></tr>
+        <tr><td>Regulatory notification decision</td><td><span class="r-a">A</span></td><td><span class="r-r">R</span></td><td><span class="r-c">C</span></td><td><span class="r-c">C</span></td><td></td><td><span class="r-c">C</span></td><td></td></tr>
+        <tr><td>Regulatory notification (FIC/FSCA/IR)</td><td><span class="r-a">A</span></td><td><span class="r-r">R</span></td><td></td><td><span class="r-c">C</span></td><td></td><td><span class="r-i">I</span></td><td><span class="r-i">I</span></td></tr>
+        <tr><td>Corrective action plan development</td><td><span class="r-a">A</span></td><td><span class="r-c">C</span></td><td><span class="r-r">R</span></td><td><span class="r-c">C</span></td><td><span class="r-r">R</span></td><td></td><td></td></tr>
+        <tr><td>Treatment plan monitoring</td><td><span class="r-a">A</span></td><td><span class="r-c">C</span></td><td><span class="r-r">R</span></td><td></td><td><span class="r-i">I</span></td><td></td><td></td></tr>
+        <tr><td>Closure verification</td><td><span class="r-a">A</span></td><td><span class="r-c">C</span></td><td><span class="r-r">R</span></td><td></td><td><span class="r-c">C</span></td><td></td><td><span class="r-i">I</span></td></tr>
+        <tr><td>Lessons learned log update</td><td><span class="r-r">R</span></td><td><span class="r-c">C</span></td><td><span class="r-c">C</span></td><td></td><td><span class="r-i">I</span></td><td><span class="r-i">I</span></td><td><span class="r-i">I</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="sys-grid" style="margin-top:1rem;">
+      <div class="sys-box"><div class="sys-icon">🚨</div><div class="sys-name">AML TM system</div><div class="sys-role">Primary issue detection for AML/financial crime incidents — continuous monitoring</div></div>
+      <div class="sys-box"><div class="sys-icon">📊</div><div class="sys-name">Issue tracker (Excel / GRC platform)</div><div class="sys-role">Issue and Findings Tracker — severity, owner, target dates, status</div></div>
+      <div class="sys-box"><div class="sys-icon">🌐</div><div class="sys-name">goAML (FIC portal)</div><div class="sys-role">STR and voluntary disclosure filings to FIC — statutory requirement</div></div>
+      <div class="sys-box"><div class="sys-icon">📧</div><div class="sys-name">Microsoft 365</div><div class="sys-role">ARC Chair escalation — direct, not through CEO. Investigation communications. Evidence preservation.</div></div>
+    </div>
+  </div>
+
+  <!-- POLICY LIFECYCLE -->
+  <div id="lc-policy" class="lifecycle-panel" style="padding:1.25rem;">
+    <div class="ph">
+      <div><div class="pt">Policy lifecycle</div><div class="ps">From policy need identification through drafting, approval, publication, attestation, and review</div></div>
+      <span class="bdg bg2">47 policies · 4-tier hierarchy</span>
+    </div>
+
+    <div class="card-title">Policy hierarchy — 4 tiers</div>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:1rem;">
+      <div style="padding:10px 16px;background:#1A2C4E;border-radius:8px;text-align:center;"><div style="font-size:12px;font-weight:700;color:#C4933F;margin-bottom:2px;">Tier 1 — Board and ARC approved</div><div style="font-size:11px;color:rgba(255,255,255,.8);">GRC Programme Charter · Risk Appetite Statement · Investment Policy Statement · Board Charter</div></div>
+      <div style="padding:10px 16px;background:#C4933F;border-radius:8px;text-align:center;"><div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:2px;">Tier 2 — CEO approved</div><div style="font-size:11px;color:rgba(255,255,255,.85);">AML Programme · POPIA Compliance Policy · IT Security Policy · BCP · All 35+ functional policies</div></div>
+      <div style="padding:10px 16px;background:#FAF3E0;border-radius:8px;text-align:center;border:1px solid #C4933F;"><div style="font-size:12px;font-weight:700;color:#854F0B;margin-bottom:2px;">Tier 3 — GRC Committee approved</div><div style="font-size:11px;color:#6b3500;">CDD procedures · STR procedure · Compliance monitoring programme · POPIA sub-policies</div></div>
+      <div style="padding:10px 16px;background:#f8f8f6;border-radius:8px;text-align:center;border:1px solid #e5e5e5;"><div style="font-size:12px;font-weight:700;color:#333;margin-bottom:2px;">Tier 4 — HOD and IT Manager approved</div><div style="font-size:11px;color:#666;">Work instructions · IT procedures · BU-specific operating procedures · Process guides</div></div>
+    </div>
+
+    <div class="card-title">Process flow — 7 stages</div>
+    <div class="flow-steps">
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 1</div><div class="fs-title">Policy need identified</div><div class="fs-sub">Regulatory change, audit finding, incident, new business activity, or scheduled review triggers policy work</div></div><div class="fs-owner">Any — GRC logs</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 2</div><div class="fs-title">Drafting</div><div class="fs-sub">Policy owner drafts. GRC provides template and regulatory requirements. Legal reviews for legal accuracy.</div></div><div class="fs-owner">Policy owner + Legal</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 3</div><div class="fs-title">Internal consultation</div><div class="fs-sub">GRC reviews for alignment with risk register and existing policies. Affected HODs consulted. Impact assessment completed.</div></div><div class="fs-owner">GRC / HODs</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 4</div><div class="fs-title">Approval</div><div class="fs-sub">Submitted to correct approval authority per tier. Board/CEO/GRC Committee as applicable. Dissent documented.</div></div><div class="fs-owner">Per tier authority</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 5</div><div class="fs-title">Publication</div><div class="fs-sub">Published to SharePoint policy library. Version control updated. Previous version archived (not deleted). GRC notified distribution list.</div></div><div class="fs-owner">Sibongile Mthembu</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 6</div><div class="fs-title">Attestation</div><div class="fs-sub">All affected staff notified. Staff attest to having read and understood the policy. Tracking in HR system. Non-attestation flagged to HOD.</div></div><div class="fs-owner">HOD + HR + GRC</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 7</div><div class="fs-title">Review and renewal</div><div class="fs-sub">Annual review reminder 90 days before expiry. Owner updates. If no changes: re-affirm. If changes: restart from Stage 2.</div></div><div class="fs-owner">Policy owner + GRC</div></div>
+    </div>
+
+    <div class="io-grid">
+      <div class="io-box io-in">
+        <div class="io-title">Inputs</div>
+        <div class="io-items">
+          <div class="io-item">Regulatory changes — FSCA, FIC, SARB, IR circulars</div>
+          <div class="io-item">Internal audit recommendations</div>
+          <div class="io-item">Near-miss and incident lessons learned</div>
+          <div class="io-item">Annual review calendar (90-day advance alert)</div>
+          <div class="io-item">New business activities or products</div>
+          <div class="io-item">Strategic decisions requiring policy framework</div>
+        </div>
+      </div>
+      <div class="io-box io-out">
+        <div class="io-title">Outputs</div>
+        <div class="io-items">
+          <div class="io-item">Approved policy document — version controlled</div>
+          <div class="io-item">Staff attestation records — HR system</div>
+          <div class="io-item">Policy register update — 47 policies indexed</div>
+          <div class="io-item">Training trigger for material policy changes</div>
+          <div class="io-item">ARC notification for Tier 1 and 2 policy changes</div>
+          <div class="io-item">Annual policy review summary for Board</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-title">RACI — policy lifecycle</div>
+    <table class="raci-table">
+      <thead><tr><th>Process step</th><th>Head of GRC</th><th>Governance Analyst</th><th>Policy owner (HOD)</th><th>Legal Counsel</th><th>CEO / GRC Comm.</th><th>ARC / Board</th></tr></thead>
+      <tbody>
+        <tr><td>Policy need identification and logging</td><td><span class="r-a">A</span></td><td><span class="r-r">R</span></td><td><span class="r-c">C</span></td><td></td><td></td><td></td></tr>
+        <tr><td>First draft preparation</td><td><span class="r-c">C</span></td><td><span class="r-c">C</span> (template)</td><td><span class="r-a">A</span></td><td><span class="r-r">R</span></td><td></td><td></td></tr>
+        <tr><td>GRC alignment review</td><td><span class="r-a">A</span></td><td><span class="r-r">R</span></td><td><span class="r-i">I</span></td><td><span class="r-c">C</span></td><td></td><td></td></tr>
+        <tr><td>HOD stakeholder consultation</td><td><span class="r-a">A</span></td><td><span class="r-r">R</span> (facilitates)</td><td><span class="r-c">C</span></td><td></td><td></td><td></td></tr>
+        <tr><td>Tier 1 — Board/ARC approval</td><td><span class="r-r">R</span> (presents)</td><td><span class="r-c">C</span></td><td></td><td><span class="r-c">C</span></td><td></td><td><span class="r-a">A</span></td></tr>
+        <tr><td>Tier 2 — CEO approval</td><td><span class="r-r">R</span> (recommends)</td><td><span class="r-c">C</span></td><td><span class="r-c">C</span></td><td><span class="r-c">C</span></td><td><span class="r-a">A</span></td><td><span class="r-i">I</span></td></tr>
+        <tr><td>Tier 3 — GRC Committee approval</td><td><span class="r-a">A</span></td><td><span class="r-r">R</span></td><td><span class="r-c">C</span></td><td><span class="r-c">C</span></td><td><span class="r-r">R</span> (votes)</td><td></td></tr>
+        <tr><td>Policy publication and version control</td><td><span class="r-c">C</span></td><td><span class="r-a">A</span></td><td><span class="r-i">I</span></td><td></td><td></td><td></td></tr>
+        <tr><td>Staff notification and attestation</td><td><span class="r-c">C</span></td><td><span class="r-r">R</span></td><td><span class="r-a">A</span></td><td></td><td></td><td></td></tr>
+        <tr><td>Annual review and renewal</td><td><span class="r-a">A</span></td><td><span class="r-r">R</span> (calendar)</td><td><span class="r-r">R</span> (content)</td><td><span class="r-c">C</span></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+
+    <div class="sys-grid" style="margin-top:1rem;">
+      <div class="sys-box"><div class="sys-icon">📂</div><div class="sys-name">SharePoint</div><div class="sys-role">Policy library — version-controlled document storage, attestation tracking, review reminders</div></div>
+      <div class="sys-box"><div class="sys-icon">👥</div><div class="sys-name">HR system</div><div class="sys-role">Staff attestation records — training completion, policy acknowledgement tracking</div></div>
+      <div class="sys-box"><div class="sys-icon">🖥</div><div class="sys-name">GRC Platform (FY2026)</div><div class="sys-role">Automated approval workflow, review reminders, attestation dashboards, version management</div></div>
+      <div class="sys-box"><div class="sys-icon">📧</div><div class="sys-name">Microsoft 365</div><div class="sys-role">Policy update notifications, attestation reminder emails, approval workflows via Teams</div></div>
+    </div>
+  </div>
+
+  <!-- COMPLIANCE LIFECYCLE -->
+  <div id="lc-compliance" class="lifecycle-panel" style="padding:1.25rem;">
+    <div class="ph">
+      <div><div class="pt">Compliance lifecycle</div><div class="ps">From regulatory obligation identification through monitoring, submission, breach management, and regulatory engagement</div></div>
+      <span class="bdg bg2">32 obligations · 100% on time YTD</span>
+    </div>
+
+    <div class="card-title">Process flow — 7 stages</div>
+    <div class="flow-steps">
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 1</div><div class="fs-title">Obligation identification</div><div class="fs-sub">New regulation, FSCA circular, FIC guidance, or court ruling assessed. Triage within 5 business days.</div></div><div class="fs-owner">Compliance Officer</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 2</div><div class="fs-title">Regulatory universe update</div><div class="fs-sub">New obligation added to the 32-item Regulatory Universe Register. Owner, deadline, frequency, and compliance threshold defined.</div></div><div class="fs-owner">Compliance Officer + GRC</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 3</div><div class="fs-title">Compliance monitoring</div><div class="fs-sub">Quarterly monitoring programme. Sample testing. Document review. Interviews with HODs. Control test evidence obtained.</div></div><div class="fs-owner">Compliance Officer</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 4</div><div class="fs-title">Regulatory submission</div><div class="fs-sub">SARB monthly · FSCA quarterly · STRs within 15 days · Annual returns by deadline. Dual sign-off for material submissions.</div></div><div class="fs-owner">Compliance Officer + CFO</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 5</div><div class="fs-title">Breach identification</div><div class="fs-sub">Compliance breach confirmed — classify severity. Zero-tolerance: immediate ARC Chair. Material: immediate CEO and ARC.</div></div><div class="fs-owner">Divan Gerber</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 6</div><div class="fs-title">Regulatory engagement</div><div class="fs-sub">Proactive disclosure to regulator. FIC, FSCA, IR notified per applicable procedure. Legal Counsel reviews all correspondence.</div></div><div class="fs-owner">Divan Gerber + Legal</div></div>
+      <div class="flow-step"><div class="fs-box"><div class="fs-num">Stage 7</div><div class="fs-title">Reporting</div><div class="fs-sub">Monthly ExCo dashboard · Quarterly ARC Board report with compliance scorecard · Annual regulatory return summary</div></div><div class="fs-owner">Divan Gerber</div></div>
+    </div>
+
+    <div class="io-grid">
+      <div class="io-box io-in">
+        <div class="io-title">Inputs</div>
+        <div class="io-items">
+          <div class="io-item">FSCA, FIC, SARB, Information Regulator communications</div>
+          <div class="io-item">New legislation or regulatory guidance</div>
+          <div class="io-item">Internal audit findings on compliance gaps</div>
+          <div class="io-item">Compliance monitoring programme results (quarterly)</div>
+          <div class="io-item">HOD MSA self-assessments — compliance section</div>
+          <div class="io-item">Third-party legal opinions on regulatory interpretation</div>
+          <div class="io-item">COFI Act and FATF developments (strategic horizon)</div>
+        </div>
+      </div>
+      <div class="io-box io-out">
+        <div class="io-title">Outputs</div>
+        <div class="io-items">
+          <div class="io-item">Regulatory Universe Register — 32 obligations</div>
+          <div class="io-item">Regulatory Submissions Tracker — all filings and deadlines</div>
+          <div class="io-item">Compliance calendar — published group-wide</div>
+          <div class="io-item">Compliance scorecard — 7 frameworks, quarterly</div>
+          <div class="io-item">Compliance opinions — on request from business units</div>
+          <div class="io-item">Breach register — classification and regulatory response</div>
+          <div class="io-item">Regulatory change log — impact assessment and action plan</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-title">RACI — compliance lifecycle</div>
+    <table class="raci-table">
+      <thead><tr><th>Process step</th><th>Head of GRC</th><th>Compliance Officer</th><th>MLCO</th><th>Legal Counsel</th><th>CFO / Finance</th><th>HOD (1st line)</th><th>ARC</th></tr></thead>
+      <tbody>
+        <tr><td>Regulatory change identification and triage</td><td><span class="r-a">A</span></td><td><span class="r-r">R</span></td><td><span class="r-c">C</span> (AML)</td><td><span class="r-c">C</span></td><td><span class="r-i">I</span></td><td><span class="r-i">I</span></td><td></td></tr>
+        <tr><td>Regulatory Universe Register update</td><td><span class="r-a">A</span></td><td><span class="r-r">R</span></td><td><span class="r-c">C</span></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Quarterly compliance monitoring</td><td><span class="r-a">A</span></td><td><span class="r-r">R</span></td><td><span class="r-c">C</span></td><td></td><td><span class="r-c">C</span></td><td><span class="r-c">C</span></td><td></td></tr>
+        <tr><td>SARB monthly return preparation</td><td><span class="r-a">A</span></td><td><span class="r-c">C</span></td><td></td><td></td><td><span class="r-r">R</span></td><td></td><td></td></tr>
+        <tr><td>SARB return — dual sign-off and submission</td><td><span class="r-r">R</span></td><td><span class="r-c">C</span></td><td></td><td></td><td><span class="r-r">R</span></td><td></td><td><span class="r-i">I</span></td></tr>
+        <tr><td>FSCA quarterly Reg 28 report</td><td><span class="r-a">A</span></td><td><span class="r-r">R</span></td><td></td><td></td><td><span class="r-c">C</span></td><td></td><td><span class="r-i">I</span></td></tr>
+        <tr><td>Compliance breach identification and classification</td><td><span class="r-a">A</span></td><td><span class="r-r">R</span></td><td><span class="r-r">R</span> (AML)</td><td><span class="r-c">C</span></td><td></td><td><span class="r-i">I</span></td><td><span class="r-i">I</span></td></tr>
+        <tr><td>Regulatory notification (proactive disclosure)</td><td><span class="r-a">A</span></td><td><span class="r-c">C</span></td><td><span class="r-r">R</span> (goAML)</td><td><span class="r-c">C</span></td><td></td><td></td><td><span class="r-i">I</span></td></tr>
+        <tr><td>Quarterly Board compliance scorecard</td><td><span class="r-r">R</span></td><td><span class="r-c">C</span></td><td><span class="r-c">C</span></td><td></td><td><span class="r-c">C</span></td><td><span class="r-i">I</span></td><td><span class="r-a">A</span></td></tr>
+        <tr><td>Annual compliance report to FSCA</td><td><span class="r-a">A</span></td><td><span class="r-r">R</span></td><td><span class="r-c">C</span></td><td><span class="r-c">C</span></td><td><span class="r-c">C</span></td><td><span class="r-i">I</span></td><td><span class="r-i">I</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="sys-grid" style="margin-top:1rem;">
+      <div class="sys-box"><div class="sys-icon">📊</div><div class="sys-name">Excel (current)</div><div class="sys-role">Regulatory Universe Register · Submission tracker · Compliance calendar · Monitoring programme results</div></div>
+      <div class="sys-box"><div class="sys-icon">🌐</div><div class="sys-name">SARB portal / FSCA portal</div><div class="sys-role">Monthly prudential return submission · FSCA annual compliance report · Reg 28 quarterly</div></div>
+      <div class="sys-box"><div class="sys-icon">🌐</div><div class="sys-name">goAML (FIC)</div><div class="sys-role">STR and CTR filings · Voluntary disclosure submissions · FIC acknowledgement tracking</div></div>
+      <div class="sys-box"><div class="sys-icon">🖥</div><div class="sys-name">GRC Platform (FY2026)</div><div class="sys-role">Automated compliance calendar alerts · Obligation monitoring dashboard · Breach workflow automation · Scorecard auto-generation</div></div>
+    </div>
+  </div>
+
+</div><!-- end lifecycle page -->
+
+</div><!-- end shell -->
+
+<script>
+function showSection(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.snav').forEach(t=>t.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+function showOverview(id){
+  document.querySelectorAll('#sec-overview .lifecycle-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('#sec-overview .subnav').forEach(t=>t.classList.remove('active'));
+  document.getElementById('ov-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+function showLifecycle(id){
+  document.querySelectorAll('#sec-lifecycle .lifecycle-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('#sec-lifecycle .subnav').forEach(t=>t.classList.remove('active'));
+  document.getElementById('lc-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
